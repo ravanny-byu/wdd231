@@ -1,0 +1,174 @@
+/* Mensagem de visita (localStorage) */
+.aviso-visita {
+    background-color: var(--fundo-secao-clara);
+    border-left: 5px solid var(--dourado);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0 2rem;
+    font-weight: 600;
+    color: var(--azul-principal);
+}
+
+/* Dados demográficos */
+.dados-cidade {
+    background-color: var(--branco);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dados-cidade h2 {
+    margin-top: 0;
+}
+
+.grade-dados {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.cartao-dado {
+    background-color: var(--fundo-card-suave);
+    border-bottom: 4px solid var(--dourado);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.cartao-dado h3,
+.cartao-dado p {
+    margin: 0.25rem 0;
+}
+
+/* Galeria com grid-template-areas — Telas pequenas (320px a 640px) */
+.grade-pontos {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "card1"
+        "card2"
+        "card3"
+        "card4"
+        "card5"
+        "card6"
+        "card7"
+        "card8";
+}
+
+.cartao-ponto:nth-child(1) { grid-area: card1; }
+.cartao-ponto:nth-child(2) { grid-area: card2; }
+.cartao-ponto:nth-child(3) { grid-area: card3; }
+.cartao-ponto:nth-child(4) { grid-area: card4; }
+.cartao-ponto:nth-child(5) { grid-area: card5; }
+.cartao-ponto:nth-child(6) { grid-area: card6; }
+.cartao-ponto:nth-child(7) { grid-area: card7; }
+.cartao-ponto:nth-child(8) { grid-area: card8; }
+
+.cartao-ponto {
+    background-color: var(--branco);
+    border: 1px solid var(--borda-suave);
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cartao-ponto h2 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.cartao-ponto figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.cartao-ponto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.cartao-ponto address {
+    font-style: normal;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--azul-hover);
+}
+
+.cartao-ponto p {
+    margin: 0;
+    flex-grow: 1;
+}
+
+.cartao-ponto button {
+    background-color: var(--azul-principal);
+    color: var(--branco);
+    border: none;
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    align-self: flex-start;
+}
+
+.cartao-ponto button:hover {
+    background-color: var(--azul-hover);
+}
+
+.dialog-endereco {
+    font-weight: 600;
+    color: var(--azul-hover);
+}
+
+/* Telas médias (641px a 1024px) — Áreas de grade nomeadas + hover na imagem */
+@media screen and (min-width: 641px) {
+    .grade-dados {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grade-pontos {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "card1 card2"
+            "card3 card4"
+            "card5 card6"
+            "card7 card8";
+    }
+
+    .cartao-ponto img {
+        transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .cartao-ponto figure:hover img {
+        transform: scale(1.06);
+        filter: contrast(1.08) brightness(1.04);
+    }
+}
+
+/* Telas grandes (1025px e acima) — Layout assimétrico com áreas nomeadas */
+@media screen and (min-width: 1025px) {
+    .grade-pontos {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+            "card1 card1 card2 card3"
+            "card4 card5 card6 card6"
+            "card7 card7 card8 card8";
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cartao-ponto img {
+        transition: none;
+    }
+
+    .cartao-ponto figure:hover img {
+        transform: none;
+        filter: none;
+    }
+}
