@@ -4,7 +4,6 @@
     padding: 1rem;
     margin: 1rem 0 2rem;
     font-weight: 600;
-    color: var(--azul-principal);
 }
 
 .dados-cidade,
@@ -29,10 +28,6 @@
 .grade-pontos {
     display: grid;
     gap: 1.25rem;
-}
-
-.grade-dados {
-    margin-top: 1rem;
 }
 
 .cartao-dado {
@@ -83,13 +78,8 @@
 .cartao-ponto address,
 .dialog-endereco {
     font-style: normal;
-    font-size: 0.9rem;
     font-weight: 600;
     color: var(--azul-hover);
-}
-
-.cartao-ponto p {
-    flex-grow: 1;
 }
 
 .cartao-ponto button {
@@ -99,7 +89,6 @@
     border-radius: 6px;
     padding: 0.8rem 1rem;
     font-weight: 600;
-    align-self: flex-start;
 }
 
 @media screen and (min-width: 641px) {
@@ -122,7 +111,7 @@
 
     .cartao-ponto figure:hover img {
         transform: scale(1.06);
-        filter: contrast(1.08) brightness(1.04);
+        filter: contrast(1.08);
     }
 }
 
