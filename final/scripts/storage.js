@@ -12,7 +12,8 @@ export function salvarRegiaoSelecionada(regiao) {
 export function obterRegiaoSelecionada() {
   try {
     return localStorage.getItem(CHAVE_FILTRO) || "Todas";
-  } catch {
+  } catch (erro) {
+    console.warn("Não foi possível ler a região no localStorage:", erro);
     return "Todas";
   }
 }
@@ -22,7 +23,8 @@ export function obterFavoritos() {
     const bruto = localStorage.getItem(CHAVE_FAVORITOS);
     const lista = bruto ? JSON.parse(bruto) : [];
     return Array.isArray(lista) ? lista.filter((item) => typeof item === "string") : [];
-  } catch {
+  } catch (erro) {
+    console.warn("Não foi possível ler os favoritos no localStorage:", erro);
     return [];
   }
 }

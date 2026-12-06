@@ -6,37 +6,18 @@
   <title>Sugestão Recebida | Mundo Inexplorado</title>
   <meta name="description" content="Confirmação do envio de sugestão de destino para o projeto Mundo Inexplorado.">
   <meta name="author" content="Ravanny">
+  <meta property="og:title" content="Sugestão Recebida | Mundo Inexplorado">
+  <meta property="og:description" content="Confirmação do envio de sugestão de destino ou curiosidade no Mundo Inexplorado.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ravanny-byu.github.io/wdd231/final/obrigado.html">
+  <meta property="og:image" content="https://ravanny-byu.github.io/wdd231/final/imagens/og-mundo-inexplorado.jpg">
   <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos/base.css">
   <link rel="stylesheet" href="estilos/layout.css">
-  <script type="module">
-    const escaparHtml = (texto) =>
-      String(texto)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#39;");
-
-    const params = new URLSearchParams(window.location.search);
-    const resumo = document.querySelector("#resumo-envio");
-    if (resumo) {
-      const campos = [
-        ["Nome", params.get("nome")],
-        ["E-mail", params.get("email")],
-        ["Destino", params.get("destino") || params.get("lugar")],
-        ["Região", params.get("regiao")],
-        ["Altitude (m)", params.get("altitude")],
-        ["Observações", params.get("observacoes") || params.get("mensagem")]
-      ].filter(([, valor]) => valor && valor.trim() !== "");
-
-      resumo.innerHTML = campos.length
-        ? `<dl>${campos
-            .map(([rotulo, valor]) => `<dt>${escaparHtml(rotulo)}</dt><dd>${escaparHtml(valor)}</dd>`)
-            .join("")}</dl>`
-        : "<p>Nenhum dado de formulário foi recebido.</p>";
-    }
-  </script>
+  <script type="module" src="scripts/obrigado.js"></script>
 </head>
 <body>
   <header class="topo-site">

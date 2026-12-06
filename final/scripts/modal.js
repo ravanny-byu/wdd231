@@ -2,22 +2,45 @@ export function configurarModal(dialogElement) {
   if (!dialogElement) return { abrir: () => {} };
 
   const btnFechar = dialogElement.querySelector("[data-fechar-modal]");
-  if (btnFechar) {
-    btnFechar.addEventListener("click", () => dialogElement.close());
+  let ultimoDisparador = null;
+
+  function fecharModal() {
+    if (typeof dialogElement.close === "function" && dialogElement.open) {
+      dialogElement.close();
+    } else {
+      dialogElement.removeAttribute("open");
+    }
+
+    if (ultimoDisparador && typeof ultimoDisparador.focus === "function") {
+      ultimoDisparador.focus();
+      ultimoDisparador = null;
+    }
   }
+
+  if (btnFechar) {
+    btnFechar.addEventListener("click", fecharModal);
+  }
+
+  dialogElement.addEventListener("cancel", (evento) => {
+    evento.preventDefault();
+    fecharModal();
+  });
 
   dialogElement.addEventListener("click", (evento) => {
     if (evento.target === dialogElement) {
-      dialogElement.close();
+      fecharModal();
     }
   });
 
-  function abrir(destino) {
+  function abrir(destino, disparador = null) {
     if (!destino) return;
+
+    ultimoDisparador = disparador || document.activeElement;
 
     const titulo = dialogElement.querySelector("#modal-titulo");
     const meta = dialogElement.querySelector("#modal-meta");
     const descricao = dialogElement.querySelector("#modal-descricao");
+    const imagemEl = dialogElement.querySelector("#modal-imagem");
 
     if (titulo) titulo.textContent = destino.nome ?? "";
     if (meta) {
@@ -27,6 +50,18 @@ export function configurarModal(dialogElement) {
       meta.textContent = `${regiao} | ${categoria} | ${altitude} m`;
     }
     if (descricao) descricao.textContent = destino.resumo ?? "";
+
+    if (imagemEl) {
+      if (destino.imagem) {
+        imagemEl.src = destino.imagem;
+        imagemEl.alt = destino.alt || destino.nome || "Imagem do destino";
+        imagemEl.hidden = false;
+      } else {
+        imagemEl.removeAttribute("src");
+        imagemEl.alt = "";
+        imagemEl.hidden = true;
+      }
+    }
 
     if (typeof dialogElement.showModal === "function") {
       dialogElement.showModal();
@@ -39,5 +74,5 @@ export function configurarModal(dialogElement) {
     }
   }
 
-  return { abrir };
+  return { abrir, fechar: fecharModal };
 }

@@ -9,6 +9,7 @@ import { filtrarDestinos, renderizarCards } from "./render.js";
 import { configurarModal } from "./modal.js";
 
 const containerLista = document.querySelector("#lista-destinos");
+const containerCuriosidades = document.querySelector("#lista-curiosidades");
 const selectRegiao = document.querySelector("#filtro-regiao");
 const dialogDetalhes = document.querySelector("#modal-destino");
 const btnMenu = document.querySelector("#menu-toggle");
@@ -29,6 +30,16 @@ function atualizarTela() {
   renderizarCards(containerLista, filtrados, favoritos);
 }
 
+function renderizarCuriosidades(destinos) {
+  if (!containerCuriosidades || !Array.isArray(destinos) || destinos.length === 0) return;
+
+  const destaques = [...destinos]
+    .sort((a, b) => Math.abs(b.altitudeMetros) - Math.abs(a.altitudeMetros))
+    .slice(0, 6);
+
+  renderizarCards(containerCuriosidades, destaques, obterFavoritos());
+}
+
 if (btnMenu && navMenu) {
   btnMenu.addEventListener("click", () => {
     const expandido = btnMenu.getAttribute("aria-expanded") === "true";
@@ -45,8 +56,10 @@ if (selectRegiao) {
   });
 }
 
-if (containerLista) {
-  containerLista.addEventListener("click", (evento) => {
+[containerLista, containerCuriosidades].forEach((container) => {
+  if (!container) return;
+
+  container.addEventListener("click", (evento) => {
     const btnDetalhes = evento.target.closest(".btn-detalhes");
     if (btnDetalhes) {
       const selecionado = todosDestinos.find((item) => item.id === btnDetalhes.dataset.id);
@@ -57,19 +70,22 @@ if (containerLista) {
     const btnFavorito = evento.target.closest(".btn-favorito");
     if (btnFavorito) {
       alternarFavorito(btnFavorito.dataset.id);
-      atualizarTela();
+      if (containerLista) atualizarTela();
+      if (containerCuriosidades) renderizarCuriosidades(todosDestinos);
     }
   });
-}
+});
 
 async function iniciar() {
-  if (!containerLista) return;
+  if (!containerLista && !containerCuriosidades) return;
 
   try {
     todosDestinos = await carregarDestinos("./dados/destinos.json");
-    atualizarTela();
+    if (containerLista) atualizarTela();
+    if (containerCuriosidades) renderizarCuriosidades(todosDestinos);
   } catch {
-    containerLista.innerHTML =
+    const destinoErro = containerLista || containerCuriosidades;
+    destinoErro.innerHTML =
       "<p>Não foi possível carregar os destinos no momento. Tente novamente mais tarde.</p>";
   }
 }
