@@ -1,37 +1,77 @@
-import { renderizarDestaquesHome, inicializarPaginaDestinos, renderizarCuriosidades } from './destinos.js';
-import { configurarFormulario, exibirResultadoFormulario } from './formulario.js';
+import { carregarDestinos } from "./api.js";
+import {
+  salvarRegiaoSelecionada,
+  obterRegiaoSelecionada,
+  obterFavoritos,
+  alternarFavorito
+} from "./storage.js";
+import { filtrarDestinos, renderizarCards } from "./render.js";
+import { configurarModal } from "./modal.js";
 
-function configurarMenuMobile() {
-    const botao = document.querySelector('#menu-toggle');
-    const listaNav = document.querySelector('#nav-list');
-    if (!botao || !listaNav) return;
+const containerLista = document.querySelector("#lista-destinos");
+const selectRegiao = document.querySelector("#filtro-regiao");
+const dialogDetalhes = document.querySelector("#modal-destino");
+const btnMenu = document.querySelector("#menu-toggle");
+const navMenu = document.querySelector("#nav-principal");
+const spanAnoAtual = document.querySelector("#ano-atual");
 
-    botao.addEventListener('click', () => {
-        const aberto = listaNav.classList.toggle('open');
-        botao.setAttribute('aria-expanded', String(aberto));
-    });
+const modal = configurarModal(dialogDetalhes);
+let todosDestinos = [];
+
+if (spanAnoAtual) {
+  spanAnoAtual.textContent = String(new Date().getFullYear());
 }
 
-function atualizarRodape() {
-    const anoSpan = document.querySelector('#ano-atual');
-    if (anoSpan) {
-        anoSpan.textContent = String(new Date().getFullYear());
-    }
+function atualizarTela() {
+  const regiaoAtual = selectRegiao ? selectRegiao.value : obterRegiaoSelecionada();
+  const favoritos = obterFavoritos();
+  const filtrados = filtrarDestinos(todosDestinos, regiaoAtual);
+  renderizarCards(containerLista, filtrados, favoritos);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    configurarMenuMobile();
-    atualizarRodape();
+if (btnMenu && navMenu) {
+  btnMenu.addEventListener("click", () => {
+    const expandido = btnMenu.getAttribute("aria-expanded") === "true";
+    btnMenu.setAttribute("aria-expanded", String(!expandido));
+    navMenu.classList.toggle("aberto", !expandido);
+  });
+}
 
-    const pagina = document.body.dataset.page;
-    if (pagina === 'home') {
-        renderizarDestaquesHome('#destaques-home');
-    } else if (pagina === 'destinos') {
-        inicializarPaginaDestinos('#lista-destinos', '#filtro-categoria');
-    } else if (pagina === 'explorar') {
-        renderizarCuriosidades('#lista-curiosidades');
-        configurarFormulario('#form-sugestao');
-    } else if (pagina === 'resultado') {
-        exibirResultadoFormulario('#resultado-envio');
+if (selectRegiao) {
+  selectRegiao.value = obterRegiaoSelecionada();
+  selectRegiao.addEventListener("change", () => {
+    salvarRegiaoSelecionada(selectRegiao.value);
+    atualizarTela();
+  });
+}
+
+if (containerLista) {
+  containerLista.addEventListener("click", (evento) => {
+    const btnDetalhes = evento.target.closest(".btn-detalhes");
+    if (btnDetalhes) {
+      const selecionado = todosDestinos.find((item) => item.id === btnDetalhes.dataset.id);
+      if (selecionado) modal.abrir(selecionado);
+      return;
     }
-});
+
+    const btnFavorito = evento.target.closest(".btn-favorito");
+    if (btnFavorito) {
+      alternarFavorito(btnFavorito.dataset.id);
+      atualizarTela();
+    }
+  });
+}
+
+async function iniciar() {
+  if (!containerLista) return;
+
+  try {
+    todosDestinos = await carregarDestinos("./dados/destinos.json");
+    atualizarTela();
+  } catch {
+    containerLista.innerHTML =
+      "<p>Não foi possível carregar os destinos no momento. Tente novamente mais tarde.</p>";
+  }
+}
+
+iniciar();

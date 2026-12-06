@@ -1,39 +1,76 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resultado | Mundo Inexplorado</title>
-    <meta name="description" content="Confirmação de dados enviados no Mundo Inexplorado.">
-    <meta name="author" content="Ravanny">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="estilos/estilo.css">
-    <script type="module" src="scripts/main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultado | Mundo Inexplorado</title>
+  <meta name="description" content="Confirmação de dados enviados no Mundo Inexplorado.">
+  <meta name="author" content="Ravanny">
+  <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/layout.css">
+  <script type="module">
+    const escaparHtml = (texto) =>
+      String(texto)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+
+    const params = new URLSearchParams(window.location.search);
+    const destinoResultado = document.querySelector("#resultado-envio");
+    if (destinoResultado) {
+      const campos = [
+        ["Nome", params.get("nome")],
+        ["E-mail", params.get("email")],
+        ["Destino / Lugar", params.get("destino") || params.get("lugar")],
+        ["Região", params.get("regiao")],
+        ["Altitude (m)", params.get("altitude")],
+        ["Observações / Mensagem", params.get("observacoes") || params.get("mensagem")]
+      ].filter(([, valor]) => valor && valor.trim() !== "");
+
+      destinoResultado.innerHTML = campos.length
+        ? `<dl>${campos
+            .map(([rotulo, valor]) => `<dt>${escaparHtml(rotulo)}</dt><dd>${escaparHtml(valor)}</dd>`)
+            .join("")}</dl>`
+        : "<p>Nenhum dado de formulário foi recebido.</p>";
+    }
+  </script>
 </head>
 <body data-page="resultado">
-    <header>
-        <div class="header-inner">
-            <a class="brand-title" href="index.html">Mundo Inexplorado</a>
-            <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">☰ Menu</button>
-            <nav aria-label="Navegação principal">
-                <ul id="nav-list">
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="destinos.html">Destinos</a></li>
-                    <li><a href="explorar.html">Curiosidades</a></li>
-                    <li><a href="atribuciones.html">Atribuições</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <header class="topo-site">
+    <div class="barra-topo">
+      <a class="marca" href="index.html">Mundo Inexplorado</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu de navegação">
+        ☰
+      </button>
+    </div>
+    <nav id="nav-principal" class="nav-principal" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="destinos.html">Destinos</a></li>
+        <li><a href="curiosidades.html">Curiosidades</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main>
-        <div id="resultado-envio"></div>
-    </main>
+  <main class="conteudo-principal">
+    <section aria-labelledby="titulo-resultado">
+      <h1 id="titulo-resultado">Dados Enviados</h1>
+      <div id="resultado-envio" aria-live="polite"></div>
+      <p><a class="botao-acao" href="destinos.html">Voltar para Destinos</a></p>
+    </section>
+  </main>
 
-    <footer>
-        <p>&copy; <span id="ano-atual">2026</span> Mundo Inexplorado · <a href="atribuciones.html">Atribuições</a></p>
-    </footer>
+  <footer class="rodape-site">
+    <p>&copy; <span id="ano-atual">2026</span> Mundo Inexplorado — Projeto Final WDD 231</p>
+    <nav aria-label="Links auxiliares">
+      <ul>
+        <li><a href="atribuicoes.html">Atribuições</a></li>
+        <li><a href="https://www.youtube.com/watch?v=SEU_VIDEO_PUBLICO" target="_blank" rel="noopener noreferrer">Vídeo de Demonstração</a></li>
+      </ul>
+    </nav>
+  </footer>
 </body>
 </html>

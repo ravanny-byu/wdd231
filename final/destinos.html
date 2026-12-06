@@ -1,51 +1,100 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Destinos | Mundo Inexplorado</title>
-    <meta name="description" content="Países, cidades e atrações turísticas no projeto Mundo Inexplorado.">
-    <meta name="author" content="Ravanny">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="estilos/estilo.css">
-    <script type="module" src="scripts/main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinos e Sugestões | Mundo Inexplorado</title>
+  <meta name="description" content="Envie sugestões de novos lugares naturais e consulte os critérios geográficos dos destinos do projeto.">
+  <meta name="author" content="Ravanny">
+  <meta property="og:title" content="Destinos e Sugestões | Mundo Inexplorado">
+  <meta property="og:description" content="Sugira um destino remoto para o catálogo e acompanhe o envio na página de confirmação.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ravanny-byu.github.io/wdd231/final/destinos.html">
+  <meta property="og:image" content="https://ravanny-byu.github.io/wdd231/final/imagens/og-mundo-inexplorado.jpg">
+  <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/layout.css">
+  <script type="module" src="scripts/main.js"></script>
 </head>
 <body data-page="destinos">
-    <header>
-        <div class="header-inner">
-            <a class="brand-title" href="index.html">Mundo Inexplorado</a>
-            <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">☰ Menu</button>
-            <nav aria-label="Navegação principal">
-                <ul id="nav-list">
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="destinos.html" aria-current="page">Destinos</a></li>
-                    <li><a href="explorar.html">Curiosidades</a></li>
-                    <li><a href="atribuciones.html">Atribuições</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <header class="topo-site">
+    <div class="barra-topo">
+      <a class="marca" href="index.html">Mundo Inexplorado</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu de navegação">
+        ☰
+      </button>
+    </div>
+    <nav id="nav-principal" class="nav-principal" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="destinos.html" aria-current="page">Destinos</a></li>
+        <li><a href="curiosidades.html">Curiosidades</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main>
-        <section>
-            <h1>Destinos e Lugares</h1>
-            <div class="filters">
-                <label for="filtro-categoria">Filtrar por categoria:</label>
-                <select id="filtro-categoria">
-                    <option value="todos">Todos</option>
-                    <option value="monumento-natural">Monumento natural</option>
-                    <option value="destino-turistico">Destino turístico</option>
-                    <option value="historia">História</option>
-                </select>
-            </div>
-            <div id="lista-destinos" class="cards-grid"></div>
-        </section>
-    </main>
+  <main class="conteudo-principal">
+    <section aria-labelledby="titulo-sugestao">
+      <h1 id="titulo-sugestao">Sugerir Novo Destino</h1>
+      <p>Preencha os campos abaixo para enviar uma sugestão de local natural. Os dados serão exibidos na página de confirmação.</p>
 
-    <footer>
-        <p>&copy; <span id="ano-atual">2026</span> Mundo Inexplorado · <a href="atribuciones.html">Atribuições</a></p>
-    </footer>
+      <form action="obrigado.html" method="get" class="formulario-destino">
+        <fieldset>
+          <legend>Informações do Colaborador e do Local</legend>
+
+          <div class="campo-form">
+            <label for="nome-colaborador">Seu nome completo</label>
+            <input id="nome-colaborador" name="nome" type="text" required minlength="2" autocomplete="name">
+          </div>
+
+          <div class="campo-form">
+            <label for="email-colaborador">Seu e-mail</label>
+            <input id="email-colaborador" name="email" type="email" required autocomplete="email">
+          </div>
+
+          <div class="campo-form">
+            <label for="nome-destino">Nome do destino sugerido</label>
+            <input id="nome-destino" name="destino" type="text" required minlength="2">
+          </div>
+
+          <div class="campo-form">
+            <label for="regiao-destino">Região</label>
+            <select id="regiao-destino" name="regiao" required>
+              <option value="">Selecione uma região</option>
+              <option value="América do Sul">América do Sul</option>
+              <option value="América do Norte">América do Norte</option>
+              <option value="África">África</option>
+              <option value="Ásia">Ásia</option>
+              <option value="Europa">Europa</option>
+              <option value="Oceania">Oceania</option>
+              <option value="Oriente Médio">Oriente Médio</option>
+            </select>
+          </div>
+
+          <div class="campo-form">
+            <label for="altitude-destino">Altitude aproximada (em metros)</label>
+            <input id="altitude-destino" name="altitude" type="number" step="1" required>
+          </div>
+
+          <div class="campo-form">
+            <label for="observacoes-destino">Por que este lugar merece destaque?</label>
+            <textarea id="observacoes-destino" name="observacoes" rows="4" required minlength="10"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="botao-acao">Enviar Sugestão</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape-site">
+    <p>&copy; <span id="ano-atual">2026</span> Mundo Inexplorado — Projeto Final WDD 231</p>
+    <nav aria-label="Links auxiliares">
+      <ul>
+        <li><a href="atribuicoes.html">Atribuições</a></li>
+        <li><a href="https://www.youtube.com/watch?v=SEU_VIDEO_PUBLICO" target="_blank" rel="noopener noreferrer">Vídeo de Demonstração</a></li>
+      </ul>
+    </nav>
+  </footer>
 </body>
 </html>

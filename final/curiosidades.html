@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curiosidades e Explorar | Mundo Inexplorado</title>
+  <meta name="description" content="Curiosidades históricas, fatos geográficos e envio de sugestões no Mundo Inexplorado.">
+  <meta name="author" content="Ravanny">
+  <meta property="og:title" content="Curiosidades e Explorar | Mundo Inexplorado">
+  <meta property="og:description" content="Descubra curiosidades sobre destinos remotos e envie suas sugestões de lugares fascinantes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ravanny-byu.github.io/wdd231/final/curiosidades.html">
+  <meta property="og:image" content="https://ravanny-byu.github.io/wdd231/final/imagens/og-mundo-inexplorado.jpg">
+  <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/layout.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body data-page="curiosidades">
+  <header class="topo-site">
+    <div class="barra-topo">
+      <a class="marca" href="index.html">Mundo Inexplorado</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu de navegação">
+        ☰
+      </button>
+    </div>
+    <nav id="nav-principal" class="nav-principal" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="destinos.html">Destinos</a></li>
+        <li><a href="curiosidades.html" aria-current="page">Curiosidades</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo-principal">
+    <section aria-labelledby="titulo-curiosidades">
+      <h1 id="titulo-curiosidades">Curiosidades e Histórias Fascinantes</h1>
+      <p>Fatos pouco conhecidos sobre regiões isoladas e ecossistemas extremos do planeta.</p>
+      <div id="lista-curiosidades" class="grade-destinos" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="titulo-sugestao">
+      <h2 id="titulo-sugestao">Sugerir um Lugar ou Curiosidade</h2>
+      <form id="form-sugestao" action="obrigado.html" method="get" class="formulario-destino">
+        <fieldset>
+          <legend>Envie sua descoberta</legend>
+
+          <div class="campo-form">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" required minlength="2" autocomplete="name">
+          </div>
+
+          <div class="campo-form">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+          </div>
+
+          <div class="campo-form">
+            <label for="lugar">Lugar ou destino</label>
+            <input id="lugar" name="lugar" type="text" required minlength="2">
+          </div>
+
+          <div class="campo-form">
+            <label for="mensagem">Curiosidade ou comentário</label>
+            <textarea id="mensagem" name="mensagem" rows="4" required minlength="10"></textarea>
+          </div>
+        </fieldset>
+
+        <button class="botao-acao" type="submit">Enviar Sugestão</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape-site">
+    <p>&copy; <span id="ano-atual">2026</span> Mundo Inexplorado — Projeto Final WDD 231</p>
+    <nav aria-label="Links auxiliares">
+      <ul>
+        <li><a href="atribuicoes.html">Atribuições</a></li>
+        <li><a href="https://www.youtube.com/watch?v=SEU_VIDEO_PUBLICO" target="_blank" rel="noopener noreferrer">Vídeo de Demonstração</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

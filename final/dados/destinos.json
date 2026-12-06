@@ -1,41 +1,152 @@
 [
   {
-    "id": "socotra",
-    "nome": "Ilha de Socotra",
-    "pais": "Iémen",
-    "regiao": "Ásia",
-    "categoria": "monumento-natural",
-    "destaqueHome": true,
-    "imagem": "imagens/socotra.jpg",
-    "alt": "Árvores sangue-de-dragão na paisagem rochosa da Ilha de Socotra",
-    "resumo": "Arquipélago isolado conhecido pelas árvores sangue-de-dragão e flora endémica singular.",
-    "curiosidade": "Cerca de um terço das espécies vegetais da ilha não existe em mais nenhum lugar do planeta.",
-    "codigoPais": "YE"
-  },
-  {
-    "id": "salar-uyuni",
-    "nome": "Salar de Uyuni",
-    "pais": "Bolívia",
+    "id": "dest-01",
+    "nome": "Salto Ángel",
     "regiao": "América do Sul",
-    "categoria": "destino-turistico",
-    "destaqueHome": true,
-    "imagem": "imagens/uyuni.jpg",
-    "alt": "Planície de sal do Salar de Uyuni refletindo o céu",
-    "resumo": "O maior deserto de sal contínuo do mundo, com efeito espelho durante a época das chuvas.",
-    "curiosidade": "A fina camada de água na estação chuvosa transforma a superfície num dos maiores espelhos naturais da Terra.",
-    "codigoPais": "BO"
+    "categoria": "Cachoeira",
+    "altitudeMetros": 979,
+    "resumo": "Queda d'água ininterrupta mais alta do mundo, na Gran Sabana.",
+    "imagem": "imagens/salto-angel.webp",
+    "alt": "Queda d'água do Salto Ángel descendo pelo paredão rochoso na Gran Sabana"
   },
   {
-    "id": "cappadocia-derinkuyu",
-    "nome": "Derinkuyu e Capadócia",
-    "pais": "Turquia",
-    "regiao": "Ásia / Europa",
-    "categoria": "historia",
-    "destaqueHome": true,
-    "imagem": "imagens/capadocia.jpg",
-    "alt": "Formações rochosas e vales da Capadócia na Turquia",
-    "resumo": "Região marcada por formações vulcânicas e cidades subterrâneas escavadas na rocha.",
-    "curiosidade": "A cidade subterrânea de Derinkuyu alcança dezenas de metros de profundidade e abrigava milhares de pessoas.",
-    "codigoPais": "TR"
+    "id": "dest-02",
+    "nome": "Salar de Uyuni",
+    "regiao": "América do Sul",
+    "categoria": "Deserto de Sal",
+    "altitudeMetros": 3656,
+    "resumo": "Planície salina que forma um espelho natural na estação chuvosa.",
+    "imagem": "imagens/salar-de-uyuni.webp",
+    "alt": "Planície do Salar de Uyuni refletindo o céu sobre a superfície de sal"
+  },
+  {
+    "id": "dest-03",
+    "nome": "Socotra",
+    "regiao": "Oriente Médio",
+    "categoria": "Ilha",
+    "altitudeMetros": 1525,
+    "resumo": "Arquipélago isolado famoso pelas árvores-sangue-de-dragão.",
+    "imagem": "imagens/socotra.webp",
+    "alt": "Paisagem de Socotra com árvore-sangue-de-dragão e montanhas ao fundo"
+  },
+  {
+    "id": "dest-04",
+    "nome": "Danakil",
+    "regiao": "África",
+    "categoria": "Vulcão e Fenda",
+    "altitudeMetros": -125,
+    "resumo": "Depressão geotérmica com fontes hidrotermais coloridas e lagos de lava.",
+    "imagem": "imagens/depressao-danakil.webp",
+    "alt": "Formações minerais coloridas na Depressão de Danakil"
+  },
+  {
+    "id": "dest-05",
+    "nome": "Zhangjiajie",
+    "regiao": "Ásia",
+    "categoria": "Formação Rochosa",
+    "altitudeMetros": 1264,
+    "resumo": "Colunas de arenito quartzítico esculpidas pela erosão e névoa.",
+    "imagem": "imagens/zhangjiajie.webp",
+    "alt": "Pilares rochosos de Zhangjiajie envoltos por névoa"
+  },
+  {
+    "id": "dest-06",
+    "nome": "Fjordland",
+    "regiao": "Oceania",
+    "categoria": "Fiorde",
+    "altitudeMetros": 1692,
+    "resumo": "Vales glaciais submersos com paredões íngremes e floresta temperada.",
+    "imagem": "imagens/fiordland.webp",
+    "alt": "Águas calmas e encostas íngremes no Parque Nacional de Fiordland"
+  },
+  {
+    "id": "dest-07",
+    "nome": "Vatnajökull",
+    "regiao": "Europa",
+    "categoria": "Geleira",
+    "altitudeMetros": 2110,
+    "resumo": "Calota glacial com cavernas de gelo azul e atividade vulcânica subglacial.",
+    "imagem": "imagens/vatnajokull.webp",
+    "alt": "Calota glacial e gelo azul de Vatnajökull na Islândia"
+  },
+  {
+    "id": "dest-08",
+    "nome": "Tsingy de Bemaraha",
+    "regiao": "África",
+    "categoria": "Formação Rochosa",
+    "altitudeMetros": 450,
+    "resumo": "Labirinto de agulhas de calcário cárstico com fauna endêmica.",
+    "imagem": "imagens/tsingy-bemaraha.webp",
+    "alt": "Agulhas de calcário pontiagudas em Tsingy de Bemaraha, Madagascar"
+  },
+  {
+    "id": "dest-09",
+    "nome": "Roraima",
+    "regiao": "América do Sul",
+    "categoria": "Tepui",
+    "altitudeMetros": 2810,
+    "resumo": "Montanha de topo plano na tríplice fronteira com ecossistema próprio.",
+    "imagem": "imagens/monte-roraima.webp",
+    "alt": "Topo plano e paredões do Monte Roraima"
+  },
+  {
+    "id": "dest-10",
+    "nome": "Deadvlei",
+    "regiao": "África",
+    "categoria": "Deserto",
+    "altitudeMetros": 350,
+    "resumo": "Bacia de argila branca cercada por dunas vermelhas e árvores antigas.",
+    "imagem": "imagens/deadvlei.webp",
+    "alt": "Solo claro de Deadvlei com árvores secas e dunas alaranjadas ao fundo"
+  },
+  {
+    "id": "dest-11",
+    "nome": "Kamchatka",
+    "regiao": "Ásia",
+    "categoria": "Vulcão e Fenda",
+    "altitudeMetros": 4750,
+    "resumo": "Península remota com dezenas de estratovulcões e gêiseres.",
+    "imagem": "imagens/kamchatka.webp",
+    "alt": "Paisagem vulcânica da península de Kamchatka"
+  },
+  {
+    "id": "dest-12",
+    "nome": "Lago Baikal",
+    "regiao": "Ásia",
+    "categoria": "Lago",
+    "altitudeMetros": 455,
+    "resumo": "Lago de água doce mais profundo do planeta e de alta transparência.",
+    "imagem": "imagens/lago-baikal.webp",
+    "alt": "Águas cristalinas e margens do Lago Baikal"
+  },
+  {
+    "id": "dest-13",
+    "nome": "Garganta do Rio Colca",
+    "regiao": "América do Sul",
+    "categoria": "Cânion",
+    "altitudeMetros": 3270,
+    "resumo": "Cânion profundo nos Andes com terraços agrícolas e voo de condores.",
+    "imagem": "imagens/canion-colca.webp",
+    "alt": "Encostas e terraços da Garganta do Rio Colca nos Andes"
+  },
+  {
+    "id": "dest-14",
+    "nome": "Svalbard",
+    "regiao": "Europa",
+    "categoria": "Arquipélago Ártico",
+    "altitudeMetros": 1713,
+    "resumo": "Território polar com geleiras, noites polares e aurora boreal.",
+    "imagem": "imagens/svalbard.webp",
+    "alt": "Paisagem ártica com gelo e montanhas em Svalbard"
+  },
+  {
+    "id": "dest-15",
+    "nome": "Cenote Ik Kil",
+    "regiao": "América do Norte",
+    "categoria": "Cenote",
+    "altitudeMetros": 26,
+    "resumo": "Cavidade cárstica inundada com abertura circular e raízes suspensas.",
+    "imagem": "imagens/cenote-ik-kil.webp",
+    "alt": "Interior do Cenote Ik Kil com água azul e raízes descendo do topo"
   }
 ]

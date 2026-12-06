@@ -1,0 +1,111 @@
+:root {
+  --cor-fundo: #0f1417;
+  --cor-superficie: #182026;
+  --cor-superficie-elevada: #222d35;
+  --cor-texto: #eef3f6;
+  --cor-texto-suave: #b3c2cc;
+  --cor-destaque: #e09f3e;
+  --cor-destaque-texto: #111518;
+  --cor-borda: #32414c;
+  --raio-borda: 8px;
+  --largura-maxima: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.25;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin-top: 0;
+  color: var(--cor-texto-suave);
+}
+
+a {
+  color: var(--cor-destaque);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus-visible {
+  color: #f3bd66;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--raio-borda);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+.botao-acao {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+  border: 1px solid var(--cor-destaque);
+  cursor: pointer;
+}
+
+.botao-acao:hover,
+.botao-acao:focus-visible {
+  background-color: #f3bd66;
+  color: var(--cor-destaque-texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
